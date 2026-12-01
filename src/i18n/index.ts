@@ -24,7 +24,8 @@ export async function getT() {
 }
 
 /** Pick the localized field, falling back to English when the Dhivehi value is empty. */
-export function pick(row: Record<string, unknown>, base: string, lang: Lang): string {
+export function pick(source: object, base: string, lang: Lang): string {
+  const row = source as Record<string, unknown>;
   const dvValue = row[`${base}_dv`];
   const enValue = row[`${base}_en`];
   if (lang === 'dv' && typeof dvValue === 'string' && dvValue.trim() !== '') return dvValue;
