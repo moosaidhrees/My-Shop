@@ -202,7 +202,7 @@ export async function recordImagesAction(input: unknown): Promise<ActionResult> 
   if (!product) return { ok: false, error: 'Product not found.' };
 
   const admin = createAdminClient();
-  const rows = [];
+  const rows: Record<string, unknown>[] = [];
   let position = count ?? 0;
   for (const img of images) {
     const prefix = `products/${productId}/${img.id}-`;
