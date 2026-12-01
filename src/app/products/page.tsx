@@ -53,7 +53,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   const products = (rows ?? []) as ListingRow[];
   const total = products[0]?.total_count ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const facetNames = [...new Set((facets ?? []).map((f: { name: string }) => f.name))];
+  const facetNames: string[] = Array.from(new Set<string>((facets ?? []).map((f: { name: string }) => f.name)));
 
   const qs = (overrides: Record<string, string | undefined>) => {
     const params = new URLSearchParams();
