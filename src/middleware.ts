@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '@/lib/supabase/env';
 
 const IDLE_MS = 30 * 60 * 1000; // staff idle timeout
 const MAX_MS = 12 * 60 * 60 * 1000; // staff absolute session length
@@ -46,7 +47,7 @@ export async function middleware(request: NextRequest) {
 
   let response = NextResponse.next({ request: { headers: forwardHeaders() } });
 
-  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+  const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (list) => {
