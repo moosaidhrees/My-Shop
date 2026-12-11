@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { requireStaff } from '@/lib/staff';
 import { can, ROLE_LABELS, type Permission } from '@/lib/rbac';
 import { staffSignOutAction } from '@/actions/admin-auth';
+import { AdminNav } from './AdminNav';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,7 +11,7 @@ const NAV: { href: string; label: string; perm: Permission }[] = [
   { href: '/admin/orders', label: 'Orders', perm: 'orders.view' },
   { href: '/admin/products', label: 'Products', perm: 'products.view' },
   { href: '/admin/categories', label: 'Categories', perm: 'products.view' },
-  { href: '/admin/users', label: 'Users', perm: 'users.manage' },
+  { href: '/admin/users', label: 'Users & roles', perm: 'users.manage' },
   { href: '/admin/settings', label: 'Settings', perm: 'settings.manage' },
   { href: '/admin/audit', label: 'Audit log', perm: 'audit.view' },
 ];
@@ -25,26 +26,22 @@ export default async function AdminPanelLayout({ children }: { children: React.R
 
   return (
     <div dir="ltr" className="-mx-4 -my-6 min-h-[80vh] bg-gray-50">
-      <div className="border-b bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <nav className="flex flex-wrap gap-4 text-sm font-medium" aria-label="Admin">
-            {items.map((n) => (
-              <Link key={n.href} href={n.href} className="hover:text-brand-700">
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex items-center gap-3 text-sm text-gray-600">
-            <span>
-              {staff.email} · {ROLE_LABELS[staff.role]}
-            </span>
-            <form action={staffSignOutAction}>
-              <button className="btn-secondary px-3 py-1 text-sm">Sign out</button>
-            </form>
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:flex-row">
+        <aside className="shrink-0 md:w-52">
+          <div className="mb-4 text-xs leading-5 text-gray-500">
+            <p>Signed in as</p>
+            <p className="break-all">{staff.email}</p>
+            <p>
+              Role: <span className="font-semibold">{ROLE_LABELS[staff.role].toLowerCase()}</span>
+            </p>
           </div>
-        </div>
+          <AdminNav items={items.map(({ href, label }) => ({ href, label }))} />
+          <form action={staffSignOutAction} className="mt-4">
+            <button className="btn-secondary px-3 py-1 text-sm">Sign out</button>
+          </form>
+        </aside>
+        <div className="min-w-0 flex-1">{children}</div>
       </div>
-      <div className="mx-auto max-w-7xl px-4 py-6">{children}</div>
     </div>
   );
 }
