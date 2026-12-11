@@ -64,7 +64,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </nav>
           <p>{t('delivery_note')}</p>
           <p>
-            © {new Date().getFullYear()} {t('brand')}. {t('footer_text')}
+            © {new Date().toLocaleDateString('en-CA', { timeZone: 'Indian/Maldives' }).slice(0, 4)} {t('brand')}. {t('footer_text')}
           </p>
         </footer>
       </body>

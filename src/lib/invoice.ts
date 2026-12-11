@@ -43,7 +43,7 @@ ${kind === 'invoice' && shop.gst_number ? `<div>GST reg. no.: ${esc(shop.gst_num
 <div class="meta">
   <div><strong>Bill to / deliver to</strong><br>${esc(order.customer_name)}<br>${esc(order.phone)}<br>${esc(order.email)}<br>
     ${esc(order.atoll)}${order.island ? ', ' + esc(order.island) : ''}<br>${esc(order.address)}</div>
-  <div><strong>Date</strong><br>${esc(new Date(order.created_at).toISOString().slice(0, 10))}<br><strong>Status</strong><br>${esc(order.status)}</div>
+  <div><strong>Date</strong><br>${esc(new Date(order.created_at).toLocaleDateString('en-CA', { timeZone: 'Indian/Maldives' }))}<br><strong>Status</strong><br>${esc(order.status)}</div>
 </div>
 <table>
   <thead><tr><th>Item</th><th class="r">Qty</th>${kind === 'invoice' ? '<th class="r">Price</th><th class="r">Amount</th>' : ''}</tr></thead>
