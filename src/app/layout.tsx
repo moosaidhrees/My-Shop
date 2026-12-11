@@ -11,7 +11,7 @@ import { createClient } from '@/lib/supabase/server';
 const thaana = Noto_Sans_Thaana({ display: 'swap', preload: false, variable: '--font-thaana' });
 
 export const metadata: Metadata = {
-  title: 'Fihaara',
+  title: 'Stallion Fresh',
   description: 'Shop online and have it delivered to your island.',
 };
 

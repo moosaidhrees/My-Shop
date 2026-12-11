@@ -1,5 +1,5 @@
 export const en = {
-  brand: 'Fihaara',
+  brand: 'Stallion Fresh',
   nav_products: 'Products',
   nav_cart: 'Cart',
   nav_track: 'Track order',
@@ -8,7 +8,7 @@ export const en = {
   nav_logout: 'Sign out',
   nav_register: 'Create account',
   lang_switch: 'ދިވެހި',
-  home_title: 'Welcome to Fihaara',
+  home_title: 'Welcome to Stallion Fresh',
   home_sub: 'Find what you need and order for delivery to your island.',
   search_placeholder: 'Search products',
   search_btn: 'Search',

@@ -8,7 +8,7 @@ export const revalidate = 300;
 export default async function AboutPage() {
   const supabase = await createClient();
   const { data: s } = await supabase.from('shop_settings').select('shop_name').eq('id', 1).maybeSingle();
-  const name = s?.shop_name || 'Fihaara';
+  const name = s?.shop_name || 'Stallion Fresh';
   return (
     <InfoPage title={`About ${name}`}>
       <p>

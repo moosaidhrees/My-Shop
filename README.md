@@ -1,4 +1,4 @@
-# Fihaara
+# Stallion Fresh
 
 A bilingual (Dhivehi + English) online shop with bank-slip payments and a role-based admin backend.
 

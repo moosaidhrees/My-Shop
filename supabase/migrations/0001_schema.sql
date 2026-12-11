@@ -1,4 +1,4 @@
--- Fihaara schema. Money is stored as integer laari (1 MVR = 100 laari).
+-- Stallion Fresh schema. Money is stored as integer laari (1 MVR = 100 laari).
 create extension if not exists pgcrypto;
 create extension if not exists pg_trgm with schema extensions;
 
@@ -65,7 +65,7 @@ create table public.delivery_zones (
 
 create table public.shop_settings (
   id smallint primary key default 1 check (id = 1),
-  shop_name text not null default 'Fihaara',
+  shop_name text not null default 'Stallion Fresh',
   contact_phone text not null default '',
   contact_email text not null default '',
   bank_name text not null default '',

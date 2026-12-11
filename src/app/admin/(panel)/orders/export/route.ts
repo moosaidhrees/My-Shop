@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse('﻿' + lines.join('\r\n'), {
     headers: {
       'content-type': 'text/csv; charset=utf-8',
-      'content-disposition': `attachment; filename="fihaara-orders-${new Date().toISOString().slice(0, 10)}.csv"`,
+      'content-disposition': `attachment; filename="stallion-fresh-orders-${new Date().toISOString().slice(0, 10)}.csv"`,
       'cache-control': 'no-store',
     },
   });

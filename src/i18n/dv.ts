@@ -2,7 +2,7 @@ import type { Key } from './en';
 
 // NOTE: Please have a native speaker proof-read these strings before launch.
 export const dv: Record<Key, string> = {
-  brand: 'ފިހާރަ',
+  brand: 'ސްޓޭލިއަން ފެރެސް',
   nav_products: 'ތަކެތި',
   nav_cart: 'ކާޓް',
   nav_track: 'އޯޑަރު ޓްރެކްކުރޭ',
@@ -11,7 +11,7 @@ export const dv: Record<Key, string> = {
   nav_logout: 'ބޭރުވޭ',
   nav_register: 'އެކައުންޓެއް ހަދާ',
   lang_switch: 'English',
-  home_title: 'ފިހާރަ އަށް މަރުޙަބާ',
+  home_title: 'ސްޓޭލިއަން ފެރެސް އަށް މަރުޙަބާ',
   home_sub: 'ތިޔަބޭފުޅާއަށް ބޭނުންވާ ތަކެތި ހޯދައި، ރަށަށް ގެނެސްދެވޭނެގޮތަށް އޯޑަރު ކުރައްވާ.',
   search_placeholder: 'ތަކެތި ހޯދާ',
   search_btn: 'ހޯދާ',

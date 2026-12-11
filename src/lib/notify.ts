@@ -38,7 +38,7 @@ async function sendViber(phone: string, text: string) {
   const res = await fetch(url, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ receiver: phone, sender: process.env.VIBER_SENDER || 'Fihaara', text }),
+    body: JSON.stringify({ receiver: phone, sender: process.env.VIBER_SENDER || 'Stallion Fresh', text }),
   });
   if (!res.ok) console.error('viber failed', res.status);
 }
