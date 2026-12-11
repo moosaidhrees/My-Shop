@@ -277,7 +277,7 @@ const categorySchema = z.object({
   name_en: z.string().trim().min(2).max(100),
   name_dv: z.string().trim().max(100).default(''),
   parent_id: uuid.nullable(),
-  sort_order: z.coerce.number().int().min(0).max(10000).default(0),
+  sort_order: z.coerce.number().int().min(0).max(10000).optional(), // blank = automatic
   active: z.boolean(),
 });
 
@@ -288,7 +288,7 @@ export async function saveCategoryAction(categoryId: string | null, _prev: Actio
     name_en: fd.get('name_en'),
     name_dv: fd.get('name_dv') ?? '',
     parent_id: fd.get('parent_id') ? String(fd.get('parent_id')) : null,
-    sort_order: fd.get('sort_order') ?? 0,
+    sort_order: String(fd.get('sort_order') ?? '').trim() === '' ? undefined : fd.get('sort_order'),
     active: fd.get('active') === 'on',
   });
   if (!parsed.success) return { ok: false, error: 'Check the category name.' };
@@ -301,7 +301,9 @@ export async function saveCategoryAction(categoryId: string | null, _prev: Actio
   }
 
   if (categoryId) {
-    const { error } = await supabase.from('categories').update(parsed.data).eq('id', categoryId);
+    // A blank sort order keeps the current number.
+    const { sort_order: keepOrder, ...rest } = parsed.data;
+    const { error } = await supabase.from('categories').update(keepOrder === undefined ? rest : parsed.data).eq('id', categoryId);
     if (error) return { ok: false, error: 'Could not save.' };
     await audit(supabase, 'category.update', 'category', categoryId);
   } else {
@@ -309,7 +311,10 @@ export async function saveCategoryAction(categoryId: string | null, _prev: Actio
     const taken = new Set((existing ?? []).map((c) => c.slug));
     let slug = slugify(parsed.data.name_en) || 'category';
     for (let n = 2; taken.has(slug); n++) slug = `${slugify(parsed.data.name_en) || 'category'}-${n}`;
-    const { data, error } = await supabase.from('categories').insert({ ...parsed.data, slug }).select('id').single();
+    // New categories get the next number automatically when the sort order is left blank.
+    const { data: last } = await supabase.from('categories').select('sort_order').order('sort_order', { ascending: false }).limit(1).maybeSingle();
+    const sort_order = parsed.data.sort_order ?? (last?.sort_order ?? 0) + 1;
+    const { data, error } = await supabase.from('categories').insert({ ...parsed.data, sort_order, slug }).select('id').single();
     if (error || !data) return { ok: false, error: 'Could not create.' };
     await audit(supabase, 'category.create', 'category', data.id);
   }

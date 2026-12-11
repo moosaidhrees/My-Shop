@@ -30,8 +30,8 @@ export function CategoryRow({ category, parents, canManage, action }: Props) {
         </select>
       </div>
       <div>
-        <label className="label">Sort order</label>
-        <input name="sort_order" type="number" min={0} defaultValue={category?.sort_order ?? 0} disabled={disabled} className="input" />
+        <label className="label">{category ? 'Sort order' : 'Sort order (blank = automatic)'}</label>
+        <input name="sort_order" type="number" min={0} defaultValue={category?.sort_order} placeholder={category ? undefined : 'Auto'} disabled={disabled} className="input" />
       </div>
       <label className="flex items-center gap-2 self-end pb-2 text-sm">
         <input type="checkbox" name="active" defaultChecked={category ? category.active : true} disabled={disabled} /> Active
