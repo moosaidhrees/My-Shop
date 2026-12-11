@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           out_of_stock: t('out_of_stock'),
           buy_now: t('buy_now'),
           about_item: t('about_item'),
-          delivery_note: t('delivery_note'),
+          delivery_note: t('pdp_delivery'),
           mrp: t('mrp'),
         }}
       />

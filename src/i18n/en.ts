@@ -34,7 +34,7 @@ export const en = {
   in_stock: 'In stock',
   buy_now: 'Buy now',
   about_item: 'About this item',
-  delivery_note: 'Delivery to your island. Pay by bank transfer.',
+  pdp_delivery: 'Delivery to your island. Pay by bank transfer.',
   mrp: 'Was',
   add_to_cart: 'Add to cart',
   qty: 'Quantity',
