@@ -20,7 +20,8 @@ function buildCsp(nonce: string): string {
     `default-src 'self'`,
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://challenges.cloudflare.com${isProd ? '' : " 'unsafe-eval'"}`,
     `style-src 'self' 'unsafe-inline'`,
-    `img-src 'self' data: blob: ${supa}`,
+    // images.pexels.com: free demo product photos only; remove once real photos are uploaded.
+    `img-src 'self' data: blob: ${supa} https://images.pexels.com`,
     `font-src 'self' data:`,
     `connect-src 'self' ${supa} ${supaWs} https://challenges.cloudflare.com`,
     `frame-src https://challenges.cloudflare.com`,

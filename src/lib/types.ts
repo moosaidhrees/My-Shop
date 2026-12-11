@@ -134,5 +134,10 @@ export interface DeliveryZone {
   active: boolean;
 }
 
+// Real uploads are stored as Supabase Storage paths. Demo products may use a full https:// link instead.
 export const publicUrl = (path: string | null | undefined): string | null =>
-  path ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/product-images/${path}` : null;
+  path
+    ? /^https:\/\//.test(path)
+      ? path
+      : `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/product-images/${path}`
+    : null;
