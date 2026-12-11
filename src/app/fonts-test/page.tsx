@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = { title: 'Font test', robots: { index: false, follow: false } };
 
 const SAMPLE = 'ސްޓޭލިއަން ފެރެސް — ކާޓަށް އެޅުއްވާ، އަގު 15.00، ސްޓޮކްގައި ހުރޭ';
-const FONTS = ['Noto Sans Thaana', 'MV Boli', 'Faruma', 'A_Faseyha', 'A_Waheed', 'MV Typewriter', 'Mv Elaaf Normal', 'MV Iyyu Normal', 'Segoe UI', 'Arial'];
+const FONTS = ['MV Waheed', 'Noto Sans Thaana', 'MV Boli', 'Faruma', 'A_Faseyha', 'A_Waheed', 'MV Typewriter', 'Mv Elaaf Normal', 'MV Iyyu Normal', 'Segoe UI', 'Arial'];
 
 export default function FontsTestPage() {
   return (

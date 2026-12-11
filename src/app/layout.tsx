@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang={lang === 'dv' ? 'dv' : 'en'} dir={dir} className={thaana.variable}>
-      <body className="min-h-screen flex flex-col font-sans" style={{ fontFamily: lang === 'dv' ? 'var(--font-thaana), sans-serif' : undefined }}>
+      <body className="min-h-screen flex flex-col font-sans" style={{ fontFamily: lang === 'dv' ? "'MV Waheed', 'MV Faseyha', var(--font-thaana), sans-serif" : undefined }}>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">
           Skip to content
         </a>
