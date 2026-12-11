@@ -33,7 +33,12 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {categories.map((c) => (
               <Link key={c.id} href={`/products?category=${c.id}`} className="card flex flex-col items-center gap-2 p-4 text-center hover:border-brand-400">
-                <div className="h-14 w-14 rounded-full bg-brand-50" aria-hidden />
+                {publicUrl(c.image_path) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={publicUrl(c.image_path) ?? ''} alt="" className="h-14 w-14 rounded-full object-cover" />
+                ) : (
+                  <div className="h-14 w-14 rounded-full bg-brand-50" aria-hidden />
+                )}
                 <span className="text-sm font-medium">{pick(c, 'name', lang)}</span>
               </Link>
             ))}

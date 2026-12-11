@@ -323,3 +323,23 @@ export async function saveCategoryAction(categoryId: string | null, _prev: Actio
   revalidatePath('/');
   return { ok: true };
 }
+
+
+/** The browser uploads one 400px rendition to `categories/<id>/…`; this records it after checking the path and file content. */
+export async function setCategoryImageAction(categoryId: string, path: string | null): Promise<ActionResult> {
+  if (!uuid.safeParse(categoryId).success) return { ok: false, error: 'Invalid request.' };
+  const { supabase } = await requireStaffAction('products.manage');
+  if (path !== null) {
+    if (!path.startsWith(`categories/${categoryId}/`) || path.includes('..')) return { ok: false, error: 'Invalid file path.' };
+    const admin = createAdminClient();
+    const { data: blob } = await admin.storage.from('product-images').download(path);
+    const mime = blob ? sniffMime(Buffer.from(await blob.arrayBuffer())) : null;
+    if (!mime || mime === 'application/pdf') return { ok: false, error: 'The file is not a valid image.' };
+  }
+  const { error } = await supabase.from('categories').update({ image_path: path }).eq('id', categoryId);
+  if (error) return { ok: false, error: 'Could not save.' };
+  await audit(supabase, 'category.image', 'category', categoryId);
+  revalidatePath('/admin/categories');
+  revalidatePath('/');
+  return { ok: true };
+}
