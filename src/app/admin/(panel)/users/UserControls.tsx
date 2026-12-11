@@ -1,22 +1,45 @@
 'use client';
 import { useActionState, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { changeStaffRoleAction, forceSignOutAction, inviteStaffAction, setCustomerActiveAction, setStaffActiveAction } from '@/actions/admin-users';
+import { changeStaffRoleAction, forceSignOutAction, createStaffAction, setCustomerActiveAction, setStaffActiveAction } from '@/actions/admin-users';
 import type { ActionResult } from '@/actions/admin-orders';
+import type { CreateStaffResult } from '@/actions/admin-users';
 import { ROLES, ROLE_LABELS } from '@/lib/rbac';
 
 export function InviteForm() {
-  const [state, action, pending] = useActionState<ActionResult, FormData>(inviteStaffAction, { ok: false });
+  const [state, action, pending] = useActionState<CreateStaffResult, FormData>(createStaffAction, { ok: false });
+  const [mode, setMode] = useState<'auto' | 'custom'>('auto');
   return (
-    <form action={action} className="grid gap-3 sm:grid-cols-4">
+    <form action={action} className="grid gap-3 sm:grid-cols-3">
       <input name="full_name" required minLength={2} placeholder="Full name" className="input" aria-label="Full name" />
       <input name="email" type="email" required placeholder="Email" className="input" aria-label="Email" />
       <select name="role" defaultValue="viewer" className="input" aria-label="Role">
         {ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
       </select>
-      <button className="btn-primary" disabled={pending}>Send invitation</button>
-      {state.error && <p role="alert" className="text-sm text-red-600 sm:col-span-4">{state.error}</p>}
-      {state.ok && <p role="status" className="text-sm text-brand-700 sm:col-span-4">Invitation sent. They choose a password, then set up two-factor authentication.</p>}
+      <fieldset className="flex flex-wrap items-center gap-4 text-sm sm:col-span-3">
+        <legend className="sr-only">Password</legend>
+        <label className="flex items-center gap-2"><input type="radio" name="password_mode" value="auto" checked={mode === 'auto'} onChange={() => setMode('auto')} /> Generate a password automatically</label>
+        <label className="flex items-center gap-2"><input type="radio" name="password_mode" value="custom" checked={mode === 'custom'} onChange={() => setMode('custom')} /> I will type a password</label>
+      </fieldset>
+      {mode === 'custom' && (
+        <input name="password" type="text" required minLength={12} maxLength={72} autoComplete="off" placeholder="Password (at least 12 characters)" className="input sm:col-span-3" aria-label="Password" />
+      )}
+      <button className="btn-primary sm:col-span-3 sm:w-fit" disabled={pending}>Create account</button>
+      {state.error && <p role="alert" className="text-sm text-red-600 sm:col-span-3">{state.error}</p>}
+      {state.ok && (
+        <div role="status" className="rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm sm:col-span-3">
+          <p className="font-medium text-brand-700">Account created for {state.email}.</p>
+          {state.password ? (
+            <>
+              <p className="mt-1">Password (shown only once, copy it now and send it privately):</p>
+              <p className="mt-1 select-all rounded bg-white px-3 py-2 font-mono text-base" dir="ltr">{state.password}</p>
+            </>
+          ) : (
+            <p className="mt-1">They sign in with the password you typed.</p>
+          )}
+          <p className="mt-1 text-gray-600">On first sign-in they set up two-factor authentication (Authenticator app).</p>
+        </div>
+      )}
     </form>
   );
 }

@@ -22,7 +22,7 @@ export default async function AdminUsersPage() {
           ))}
         </div>
         <details className="card p-4">
-          <summary className="cursor-pointer font-medium text-brand-700">Invite a team member</summary>
+          <summary className="cursor-pointer font-medium text-brand-700">Add a team member</summary>
           <div className="mt-3"><InviteForm /></div>
         </details>
       </section>

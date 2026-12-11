@@ -1,4 +1,5 @@
 'use server';
+import { randomInt } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { requireStaffAction, audit } from '@/lib/staff';
@@ -43,6 +44,52 @@ export async function inviteStaffAction(_prev: ActionResult, fd: FormData): Prom
   await audit(supabase, 'staff.invite', 'staff', data.user.id, { email, role, by: staff.email });
   revalidatePath('/admin/users');
   return { ok: true };
+}
+
+export type CreateStaffResult = ActionResult & { password?: string; email?: string };
+
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+function generatePassword(len = 14): string {
+  let out = '';
+  for (let i = 0; i < len; i++) out += ALPHABET[randomInt(ALPHABET.length)];
+  return out + '#' + randomInt(10, 99); // always has upper, lower, digit and a symbol
+}
+
+/**
+ * Creates a staff account directly (no email needed): the password is either generated here and shown once,
+ * or chosen by the admin. The new member signs in, then sets up two-factor authentication.
+ */
+export async function createStaffAction(_prev: CreateStaffResult, fd: FormData): Promise<CreateStaffResult> {
+  const { supabase, staff } = await requireStaffAction('users.manage');
+  const parsed = inviteSchema.safeParse({ email: fd.get('email'), full_name: fd.get('full_name'), role: fd.get('role') });
+  if (!parsed.success) return { ok: false, error: 'Enter a valid email, a name and a role.' };
+  const { email, full_name, role } = parsed.data;
+
+  const custom = fd.get('password_mode') === 'custom';
+  let password: string;
+  if (custom) {
+    password = String(fd.get('password') ?? '');
+    if (password.length < 12 || password.length > 72) return { ok: false, error: 'Password must be 12 to 72 characters.' };
+  } else {
+    password = generatePassword();
+  }
+
+  const admin = createAdminClient();
+  const { data: existing } = await admin.from('staff_profiles').select('user_id').eq('email', email).maybeSingle();
+  if (existing) return { ok: false, error: 'That person is already on the team.' };
+
+  const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name } });
+  if (error || !data.user) {
+    return { ok: false, error: /already|registered/i.test(error?.message ?? '') ? 'That email already has an account. Use a different email.' : 'Could not create the account.' };
+  }
+  const { error: insErr } = await admin.from('staff_profiles').insert({ user_id: data.user.id, email, full_name, role, active: true });
+  if (insErr) {
+    await admin.auth.admin.deleteUser(data.user.id);
+    return { ok: false, error: 'Could not create the staff record.' };
+  }
+  await audit(supabase, 'staff.create', 'staff', data.user.id, { email, role, by: staff.email, generated: !custom });
+  revalidatePath('/admin/users');
+  return custom ? { ok: true, email } : { ok: true, email, password };
 }
 
 const roleSchema = z.object({ userId: uuid, role: z.enum(ROLES) });
