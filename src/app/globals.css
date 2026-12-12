@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Thaana text uses MV Waheed / Faruma when installed; digits and Latin letters fall through to the normal font. */
+@font-face {
+  font-family: 'ThaanaLocal';
+  src: local('MV Waheed'), local('MV Faseyha'), local('Faruma');
+  unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2, U+FDFD;
+}
+
+
 :root {
   color-scheme: light;
 }

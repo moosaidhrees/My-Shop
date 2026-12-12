@@ -3,6 +3,8 @@ import { requireStaff } from '@/lib/staff';
 import { can, ROLE_LABELS, type Permission } from '@/lib/rbac';
 import { staffSignOutAction } from '@/actions/admin-auth';
 import { AdminNav } from './AdminNav';
+import { getLang } from '@/i18n';
+import { AdminTranslate } from '@/components/AdminTranslate';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,17 +24,18 @@ const NAV: { href: string; label: string; perm: Permission }[] = [
  */
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
   const { staff } = await requireStaff();
+  const lang = await getLang();
   const items = NAV.filter((n) => can(staff.role, n.perm));
 
   return (
-    <div dir="ltr" className="-mx-4 -my-6 min-h-[80vh] bg-gray-50">
+    <div dir={lang === 'dv' ? 'rtl' : 'ltr'} className="-mx-4 -my-6 min-h-[80vh] bg-gray-50">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:flex-row">
         <aside className="shrink-0 md:w-52">
           <div className="mb-4 text-xs leading-5 text-gray-500">
             <p>Signed in as</p>
             <p className="break-all">{staff.email}</p>
             <p>
-              Role: <span className="font-semibold">{ROLE_LABELS[staff.role].toLowerCase()}</span>
+              Role: <span className="font-semibold">{ROLE_LABELS[staff.role]}</span>
             </p>
           </div>
           <AdminNav items={items.map(({ href, label }) => ({ href, label }))} />
@@ -41,6 +44,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
           </form>
         </aside>
         <div className="min-w-0 flex-1">{children}</div>
+        {lang === 'dv' && <AdminTranslate />}
       </div>
     </div>
   );
