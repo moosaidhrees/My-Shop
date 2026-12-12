@@ -146,3 +146,40 @@ export async function setCustomerActiveAction(input: unknown): Promise<ActionRes
   revalidatePath('/admin/users');
   return { ok: true };
 }
+
+
+const deleteSchema = z.object({ userId: uuid });
+
+/** Permanently deletes a staff account (sign-in and profile). Needs users.manage; you cannot delete yourself. */
+export async function deleteStaffAction(input: unknown): Promise<ActionResult> {
+  const parsed = deleteSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: 'Invalid request.' };
+  const { supabase, staff } = await requireStaffAction('users.manage');
+  if (parsed.data.userId === staff.userId) return { ok: false, error: 'You cannot delete your own account.' };
+
+  const admin = createAdminClient();
+  const { data: target } = await admin.from('staff_profiles').select('email, role').eq('user_id', parsed.data.userId).maybeSingle();
+  if (!target) return { ok: false, error: 'Staff member not found.' };
+
+  // The database trigger refuses to remove the last active Super Admin.
+  const { error: delProfile } = await admin.from('staff_profiles').delete().eq('user_id', parsed.data.userId);
+  if (delProfile) return { ok: false, error: delProfile.message.includes('last_super_admin') ? 'There must always be at least one active Super Admin.' : 'Could not delete.' };
+  const { error } = await admin.auth.admin.deleteUser(parsed.data.userId);
+  if (error) return { ok: false, error: 'Profile removed, but the sign-in could not be deleted. Try again.' };
+  await audit(supabase, 'staff.delete', 'staff', parsed.data.userId, { email: target.email, role: target.role, by: staff.email });
+  revalidatePath('/admin/users');
+  return { ok: true };
+}
+
+/** Permanently deletes a customer account. Their past orders stay (the link to the account is cleared). */
+export async function deleteCustomerAction(input: unknown): Promise<ActionResult> {
+  const parsed = deleteSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: 'Invalid request.' };
+  const { supabase } = await requireStaffAction('users.manage');
+  const admin = createAdminClient();
+  const { error } = await admin.auth.admin.deleteUser(parsed.data.userId);
+  if (error) return { ok: false, error: 'Could not delete the customer.' };
+  await audit(supabase, 'customer.delete', 'customer', parsed.data.userId);
+  revalidatePath('/admin/users');
+  return { ok: true };
+}

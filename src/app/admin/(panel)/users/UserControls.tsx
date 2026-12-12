@@ -1,7 +1,7 @@
 'use client';
 import { useActionState, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { changeStaffRoleAction, forceSignOutAction, createStaffAction, setCustomerActiveAction, setStaffActiveAction } from '@/actions/admin-users';
+import { changeStaffRoleAction, forceSignOutAction, createStaffAction, deleteCustomerAction, deleteStaffAction, setCustomerActiveAction, setStaffActiveAction } from '@/actions/admin-users';
 import type { ActionResult } from '@/actions/admin-orders';
 import type { CreateStaffResult } from '@/actions/admin-users';
 import { ROLES, ROLE_LABELS } from '@/lib/rbac';
@@ -84,6 +84,13 @@ export function StaffRow({ member, isSelf }: { member: Member; isSelf: boolean }
             <button className="btn-secondary px-3 py-1 text-sm" disabled={pending} onClick={() => window.confirm(member.active ? 'Deactivate this account? They are signed out immediately.' : 'Reactivate this account?') && run(() => setStaffActiveAction({ userId: member.user_id, active: !member.active }))}>
               {member.active ? 'Deactivate' : 'Reactivate'}
             </button>
+            <button
+              className="rounded-lg border border-red-300 px-3 py-1 text-sm text-red-700 hover:bg-red-50"
+              disabled={pending}
+              onClick={() => window.confirm(`Permanently delete ${member.email}? This cannot be undone.`) && run(() => deleteStaffAction({ userId: member.user_id }), 'Deleted.')}
+            >
+              Delete
+            </button>
           </>
         )}
       </div>
@@ -107,6 +114,13 @@ export function CustomerRow({ customer }: { customer: { user_id: string; full_na
         onClick={() => window.confirm(customer.active ? 'Deactivate this customer account?' : 'Reactivate this customer account?') && start(async () => { await setCustomerActiveAction({ userId: customer.user_id, active: !customer.active }); router.refresh(); })}
       >
         {customer.active ? 'Deactivate' : 'Reactivate'}
+      </button>
+      <button
+        className="rounded-lg border border-red-300 px-3 py-1 text-sm text-red-700 hover:bg-red-50"
+        disabled={pending}
+        onClick={() => window.confirm('Permanently delete this customer account? Their past orders are kept. This cannot be undone.') && start(async () => { await deleteCustomerAction({ userId: customer.user_id }); router.refresh(); })}
+      >
+        Delete
       </button>
     </div>
   );
