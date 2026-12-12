@@ -114,6 +114,12 @@ export const en = {
   password_hint: 'At least 12 characters. Avoid passwords you use elsewhere.',
   gst_invoice: 'GST invoice',
   link_invalid: 'That link is invalid or has expired.',
+  foot_about: 'About',
+  foot_delivery: 'Delivery',
+  foot_contact: 'Contact',
+  foot_privacy: 'Privacy',
+  foot_terms: 'Terms',
+  skip_content: 'Skip to content',
 } as const;
 
 export type Key = keyof typeof en;

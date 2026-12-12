@@ -69,6 +69,10 @@ export const ADMIN_DV: Record<string, string> = {
   'View all orders →': 'ހުރިހާ އޯޑަރުތައް ބައްލަވާ ←',
   'Uncategorised': 'ކެޓަގަރީ ނެތް',
   'Bar chart by day': 'ދުވަސްވެސް ބާ ޗާޓް',
+  '7 days': '7 ދުވަސް',
+  '30 days': '30 ދުވަސް',
+  'Approved + delivered orders': 'ކަށަވަރުކުރި + ޑެލިވަރީ ކުރެވިފައިވާ އޯޑަރުތައް',
+  'Slips to check': 'ބަލަންޖެހޭ ސްލިޕްތައް',
   // orders
   'Order': 'އޯޑަރު',
   'Customer': 'ކަސްޓަމަރު',
@@ -270,4 +274,11 @@ export const ADMIN_DV_PREFIX: [string, string][] = [
   ['Account created for ', 'އެކައުންޓް ހެދިއްޖެ: '],
   ['Permanently delete ', 'ދާއިމީކޮށް ފޮހެލާނަންތަ؟ '],
   ['Change role to ', 'ރޯލް ބަދަލުކުރާނީ: '],
+];
+
+/** Phrases with a number in them. */
+export const ADMIN_DV_REGEX: [RegExp, string][] = [
+  [/^(\d+) paid$/, '$1 ފައިސާ ދެއްކި'],
+  [/^(\d+) orders?$/, '$1 އޯޑަރު'],
+  [/^(\d+) items?$/, '$1 އައިޓަމް'],
 ];

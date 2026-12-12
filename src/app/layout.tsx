@@ -26,7 +26,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={lang === 'dv' ? 'dv' : 'en'} dir={dir} className={thaana.variable}>
       <body className="min-h-screen flex flex-col font-sans" style={{ fontFamily: lang === 'dv' ? "'ThaanaLocal', var(--font-thaana), system-ui, sans-serif" : undefined }}>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">
-          Skip to content
+          {t('skip_content')}
         </a>
         <header className="border-b border-gray-200 bg-white">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
@@ -55,12 +55,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <footer className="border-t border-gray-200 bg-white py-6 text-center text-sm text-gray-500">
-          <nav className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1" lang="en" dir="ltr" aria-label="Information">
-            <Link href="/about">About</Link>
-            <Link href="/delivery">Delivery</Link>
-            <Link href="/contact">Contact</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
+          <nav className="mb-2 flex flex-wrap justify-center gap-x-4 gap-y-1" aria-label="Information">
+            <Link href="/about">{t('foot_about')}</Link>
+            <Link href="/delivery">{t('foot_delivery')}</Link>
+            <Link href="/contact">{t('foot_contact')}</Link>
+            <Link href="/privacy">{t('foot_privacy')}</Link>
+            <Link href="/terms">{t('foot_terms')}</Link>
           </nav>
           <p>{t('delivery_note')}</p>
           <p>

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import { ADMIN_DV, ADMIN_DV_PREFIX } from './admin-dv';
+import { ADMIN_DV, ADMIN_DV_PREFIX, ADMIN_DV_REGEX } from './admin-dv';
 
 const ATTRS = ['placeholder', 'aria-label', 'title', 'value'] as const;
 
@@ -10,6 +10,7 @@ function tr(text: string): string | null {
   const hit = ADMIN_DV[trimmed];
   if (hit) return text.replace(trimmed, hit);
   for (const [from, to] of ADMIN_DV_PREFIX) if (trimmed.startsWith(from)) return text.replace(from, to);
+  for (const [re, to] of ADMIN_DV_REGEX) if (re.test(trimmed)) return text.replace(trimmed, trimmed.replace(re, to));
   return null;
 }
 

@@ -28,7 +28,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
   const items = NAV.filter((n) => can(staff.role, n.perm));
 
   return (
-    <div dir={lang === 'dv' ? 'rtl' : 'ltr'} className="-mx-4 -my-6 min-h-[80vh] bg-gray-50">
+    <div key={lang} dir={lang === 'dv' ? 'rtl' : 'ltr'} className="-mx-4 -my-6 min-h-[80vh] bg-gray-50">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:flex-row">
         <aside className="shrink-0 md:w-52">
           <div className="mb-4 text-xs leading-5 text-gray-500">

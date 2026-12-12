@@ -117,4 +117,10 @@ export const dv: Record<Key, string> = {
   password_hint: 'ކުޑަވެގެން 12 އަކުރު. އެހެން ތަނެއްގައި ބޭނުންކުރާ ޕާސްވޯޑެއް ނުބޭނުންކުރައްވާ.',
   gst_invoice: 'ޖީއެސްޓީ އިންވޮއިސް',
   link_invalid: 'މި ލިންކް ރަނގަޅެއް ނޫން، ނުވަތަ މުއްދަތު ހަމަވެއްޖެ.',
+  foot_about: 'އަޅުގަނޑުމެންނާ ބެހޭ',
+  foot_delivery: 'ޑެލިވަރީ',
+  foot_contact: 'ގުޅުއްވާ',
+  foot_privacy: 'ޕްރައިވެސީ',
+  foot_terms: 'ޝަރުތުތައް',
+  skip_content: 'ސީދާ ތަފްސީލަށް ދޭ',
 };
