@@ -2,12 +2,14 @@ import { requireStaff } from '@/lib/staff';
 import { can } from '@/lib/rbac';
 import { saveCategoryAction } from '@/actions/admin-products';
 import { CategoryRow } from './CategoryRow';
+import { getT, pick } from '@/i18n';
 
 export default async function AdminCategoriesPage() {
   const { supabase, staff } = await requireStaff('products.view');
   const manage = can(staff.role, 'products.manage');
+  const { lang } = await getT();
   const { data: categories } = await supabase.from('categories').select('*').order('sort_order').order('name_en');
-  const topLevel = (categories ?? []).filter((c) => !c.parent_id).map((c) => ({ id: c.id, name_en: c.name_en }));
+  const topLevel = (categories ?? []).filter((c) => !c.parent_id).map((c) => ({ id: c.id, name_en: pick(c, 'name', lang) }));
 
   return (
     <div className="mx-auto max-w-4xl space-y-4">

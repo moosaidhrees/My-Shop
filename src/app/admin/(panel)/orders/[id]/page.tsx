@@ -4,6 +4,7 @@ import { requireStaff } from '@/lib/staff';
 import { can } from '@/lib/rbac';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { formatMVR } from '@/lib/money';
+import { getT, pick } from '@/i18n';
 import { OrderActions } from './OrderActions';
 import { OrderEditForm } from './OrderEditForm';
 import type { Order, OrderHistory, OrderItem } from '@/lib/types';
@@ -21,6 +22,7 @@ export default async function AdminOrderDetail({ params }: { params: Promise<{ i
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { supabase, staff } = await requireStaff('orders.view');
+  const { lang } = await getT();
 
   const [{ data: order }, { data: items }, { data: history }, { data: slips }] = await Promise.all([
     supabase.from('orders').select('*').eq('id', id).maybeSingle(),
@@ -102,7 +104,7 @@ export default async function AdminOrderDetail({ params }: { params: Promise<{ i
               <tbody>
                 {((items ?? []) as OrderItem[]).map((i) => (
                   <tr key={i.id} className="border-t">
-                    <td className="py-1">{i.name_en}<span className="block text-xs text-gray-500">{Object.values(i.options).join(' / ')}</span></td>
+                    <td className="py-1">{pick(i, 'name', lang)}<span className="block text-xs text-gray-500">{Object.values(i.options).join(' / ')}</span></td>
                     <td className="font-mono text-xs">{i.sku}</td>
                     <td className="text-right">{i.qty}</td>
                     <td className="text-right">{formatMVR(i.unit_price_laari)}</td>

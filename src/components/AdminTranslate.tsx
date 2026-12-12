@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { ADMIN_DV, ADMIN_DV_PREFIX, ADMIN_DV_REGEX } from './admin-dv';
 
 const ATTRS = ['placeholder', 'aria-label', 'title', 'value'] as const;
@@ -7,9 +8,11 @@ const ATTRS = ['placeholder', 'aria-label', 'title', 'value'] as const;
 function tr(text: string): string | null {
   const trimmed = text.trim();
   if (!trimmed) return null;
-  const hit = ADMIN_DV[trimmed];
+  const cap = trimmed.charAt(0).toUpperCase() + trimmed.slice(1).replace(/_/g, ' ');
+  const hit = ADMIN_DV[trimmed] ?? ADMIN_DV[cap];
   if (hit) return text.replace(trimmed, hit);
   for (const [from, to] of ADMIN_DV_PREFIX) if (trimmed.startsWith(from)) return text.replace(from, to);
+  if (/MVR\s?[\d,]/.test(trimmed)) return text.replace(/MVR\s?/g, 'ރ. ');
   for (const [re, to] of ADMIN_DV_REGEX) if (re.test(trimmed)) return text.replace(trimmed, trimmed.replace(re, to));
   return null;
 }
@@ -42,23 +45,37 @@ function translateNode(root: Node) {
 
 /** Shows the admin panel in Dhivehi by replacing known English phrases (exact match) after render. */
 export function AdminTranslate() {
+  const pathname = usePathname();
+
+  // Re-scan whenever the page changes.
+  useEffect(() => {
+    const t = setTimeout(() => translateNode(document.body), 30);
+    return () => clearTimeout(t);
+  }, [pathname]);
+
   useEffect(() => {
     const body = document.body;
-    translateNode(body);
-    const obs = new MutationObserver((muts) => {
+    const opts = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] };
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const run = () => {
+      timer = null;
       obs.disconnect();
-      for (const m of muts) {
-        if (m.type === 'characterData') translateNode(m.target);
-        else if (m.type === 'attributes') translateNode(m.target);
-        else m.addedNodes.forEach((a) => translateNode(a));
+      try {
+        translateNode(body);
+      } finally {
+        obs.observe(body, opts);
       }
-      obs.observe(body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
+    };
+    const obs = new MutationObserver(() => {
+      if (timer === null) timer = setTimeout(run, 40);
     });
-    obs.observe(body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...ATTRS] });
+    translateNode(body);
+    obs.observe(body, opts);
 
     const originalConfirm = window.confirm;
     window.confirm = (msg?: string) => originalConfirm.call(window, (msg && tr(msg)) || msg);
     return () => {
+      if (timer) clearTimeout(timer);
       obs.disconnect();
       window.confirm = originalConfirm;
     };

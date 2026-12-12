@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireStaff } from '@/lib/staff';
 import { can } from '@/lib/rbac';
+import { getT, pick } from '@/i18n';
 import { updateProductAction, saveVariantAction, duplicateProductAction } from '@/actions/admin-products';
 import { ProductForm } from '../ProductForm';
 import { VariantRow, StockForm } from './VariantControls';
@@ -14,12 +15,13 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const { supabase, staff } = await requireStaff('products.view');
   const manage = can(staff.role, 'products.manage');
+  const { lang } = await getT();
 
   const [{ data: product }, { data: variants }, { data: images }, { data: categories }] = await Promise.all([
     supabase.from('products').select('*').eq('id', id).maybeSingle(),
     supabase.from('variants').select('*').eq('product_id', id).order('position').order('created_at'),
     supabase.from('product_images').select('*').eq('product_id', id).order('position'),
-    supabase.from('categories').select('id, name_en, parent_id').order('sort_order'),
+    supabase.from('categories').select('id, name_en, name_dv, parent_id').order('sort_order'),
   ]);
   if (!product) notFound();
   const p = product as Product;
@@ -38,7 +40,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <Link href="/admin/products" className="text-sm text-brand-700 hover:underline">← Products</Link>
-          <h1 className="text-2xl font-bold">{p.name_en}</h1>
+          <h1 className="text-2xl font-bold">{pick(p, 'name', lang)}</h1>
         </div>
         {manage && (
           <div className="flex gap-2">
@@ -49,7 +51,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
       </div>
 
       {manage ? (
-        <ProductForm action={updateProductAction.bind(null, p.id)} product={p} categories={categories ?? []} submitLabel="Save product" />
+        <ProductForm action={updateProductAction.bind(null, p.id)} product={p} categories={(categories ?? []).map((c) => ({ ...c, name_en: pick(c, 'name', lang) }))} submitLabel="Save product" />
       ) : (
         <div className="card p-5 text-sm text-gray-600">You can view this product but not change it.</div>
       )}

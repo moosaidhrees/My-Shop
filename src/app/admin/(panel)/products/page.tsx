@@ -3,17 +3,19 @@ import { requireStaff } from '@/lib/staff';
 import { can } from '@/lib/rbac';
 import { formatMVR } from '@/lib/money';
 import { sanitizeSearch } from '@/lib/validation';
+import { getT, pick } from '@/i18n';
 
 const PAGE = 25;
 
 export default async function AdminProductsPage({ searchParams }: { searchParams: Promise<{ q?: string; status?: string; page?: string }> }) {
   const sp = await searchParams;
+  const { lang } = await getT();
   const { supabase, staff } = await requireStaff('products.view');
   const page = Math.max(1, Number(sp.page) || 1);
 
   let query = supabase
     .from('products')
-    .select('id, name_en, slug, status, categories(name_en), variants(price_laari, stock, reserved, active)', { count: 'exact' })
+    .select('id, name_en, name_dv, slug, status, categories(name_en, name_dv), variants(price_laari, stock, reserved, active)', { count: 'exact' })
     .order('created_at', { ascending: false })
     .range((page - 1) * PAGE, page * PAGE - 1);
   if (sp.status && ['draft', 'active', 'archived'].includes(sp.status)) query = query.eq('status', sp.status);
@@ -55,8 +57,8 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
               const cat = Array.isArray(p.categories) ? p.categories[0] : p.categories;
               return (
                 <tr key={p.id} className="border-t">
-                  <td className="p-3"><Link className="font-medium text-brand-700 hover:underline" href={`/admin/products/${p.id}`}>{p.name_en}</Link></td>
-                  <td>{cat?.name_en ?? '—'}</td>
+                  <td className="p-3"><Link className="font-medium text-brand-700 hover:underline" href={`/admin/products/${p.id}`}>{pick(p, 'name', lang)}</Link></td>
+                  <td>{cat ? pick(cat, 'name', lang) : '—'}</td>
                   <td className="capitalize">{p.status}</td>
                   <td>{prices.length ? (Math.min(...prices) === Math.max(...prices) ? formatMVR(prices[0]) : `${formatMVR(Math.min(...prices))} – ${formatMVR(Math.max(...prices))}`) : '—'}</td>
                   <td className={`pe-3 text-right ${available <= 0 ? 'text-red-600' : ''}`}>{available}</td>

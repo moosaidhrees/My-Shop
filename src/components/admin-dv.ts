@@ -73,6 +73,8 @@ export const ADMIN_DV: Record<string, string> = {
   '30 days': '30 ދުވަސް',
   'Approved + delivered orders': 'ކަށަވަރުކުރި + ޑެލިވަރީ ކުރެވިފައިވާ އޯޑަރުތައް',
   'Slips to check': 'ބަލަންޖެހޭ ސްލިޕްތައް',
+  'Slip uploaded': 'ސްލިޕް އަޕްލޯޑުކުރެވިފައި',
+  'Approved + delivered': 'ކަށަވަރުކުރި + ޑެލިވަރީ',
   // orders
   'Order': 'އޯޑަރު',
   'Customer': 'ކަސްޓަމަރު',
