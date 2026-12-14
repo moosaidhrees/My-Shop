@@ -41,3 +41,35 @@ body {
 .card {
   @apply rounded-xl border border-gray-200 bg-white shadow-sm;
 }
+
+/* ---- Hover effects (mouse over) ---- */
+@media (hover: hover) {
+  a, button { transition: color .15s, background-color .15s, border-color .15s, box-shadow .15s, transform .15s; }
+
+  /* Header and footer links turn green */
+  header nav a:hover,
+  footer a:hover { color: #047857; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Product and category cards lift up, get a green border and a soft green background */
+  a.card:hover {
+    border-color: #34d399;
+    background-color: #ecfdf5;
+    box-shadow: 0 10px 24px -8px rgba(5, 150, 105, .35);
+    transform: translateY(-3px);
+  }
+  a.card img { transition: transform .35s ease; }
+  a.card:hover img { transform: scale(1.06); }
+
+  /* Buttons */
+  .btn-primary:hover { background-color: #047857; box-shadow: 0 6px 16px -6px rgba(4, 120, 87, .6); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-secondary:hover { border-color: #34d399; color: #065f46; }
+
+  /* Green links in body text and tables */
+  main a.text-brand-700:hover { color: #065f46; }
+  tbody tr:hover { background-color: #f0fdf4; }
+
+  /* Admin side menu items */
+  aside nav a:hover { background-color: #d1fae5; color: #065f46; }
+  .input:hover { border-color: #34d399; }
+}
