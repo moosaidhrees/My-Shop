@@ -33,7 +33,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/" className="text-xl font-bold text-brand-700">
               {t('brand')}
             </Link>
-            <nav className="flex flex-wrap items-center gap-1 text-sm sm:gap-2">
+            <nav className="flex flex-wrap items-center gap-3 text-sm sm:gap-6">
               <Link href="/products" className="nav-link">{t('nav_products')}</Link>
               <Link href="/track" className="nav-link hidden sm:inline-flex">
                 {t('nav_track')}
