@@ -32,7 +32,7 @@ export function LangSwitch({ lang, label }: { lang: Lang; label: string }) {
   return (
     <button
       type="button"
-      className="flex items-center gap-2 text-sm font-medium text-brand-700 hover:underline"
+      className="nav-link ms-1 flex items-center gap-2 text-sm font-medium text-brand-700"
       onClick={() => {
         document.cookie = `lang=${next}; path=/; max-age=31536000; samesite=lax`;
         router.refresh();

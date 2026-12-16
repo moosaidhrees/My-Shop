@@ -33,19 +33,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/" className="text-xl font-bold text-brand-700">
               {t('brand')}
             </Link>
-            <nav className="flex items-center gap-4 text-sm">
-              <Link href="/products">{t('nav_products')}</Link>
-              <Link href="/track" className="hidden sm:inline">
+            <nav className="flex flex-wrap items-center gap-1 text-sm sm:gap-2">
+              <Link href="/products" className="nav-link">{t('nav_products')}</Link>
+              <Link href="/track" className="nav-link hidden sm:inline-flex">
                 {t('nav_track')}
               </Link>
-              <Link href="/cart" className="relative">
+              <Link href="/cart" className="nav-link relative">
                 {t('nav_cart')}
                 <CartBadge />
               </Link>
               {user ? (
-                <Link href="/account">{t('nav_account')}</Link>
+                <Link href="/account" className="nav-link">{t('nav_account')}</Link>
               ) : (
-                <Link href="/login">{t('nav_login')}</Link>
+                <Link href="/login" className="nav-link">{t('nav_login')}</Link>
               )}
               <LangSwitch lang={lang} label={t('lang_switch')} />
             </nav>
